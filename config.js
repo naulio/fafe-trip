@@ -5,7 +5,7 @@
 // Laissez vide pour utiliser uniquement le mode local (données sur cet appareil, non synchronisées).
 export const CONFIG = {
   SUPABASE_URL: 'https://dzoyrogrwpwwvoykacyg.supabase.co',
-  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR6b3lyb2dyd3B3d3ZveWthY3lnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNjgxOTAsImV4cCI6MjExMTY0NDE5MH0.KQJnEkIKhTkgT6U4CkvWgs1FzE6CmBHMSHJwEvhmAlI',
+  SUPABASE_ANON_KEY: 'sb_publishable_ZwbMMb7wwfK82RX-G11Hsw_vL5_EmIw',
   SUPABASE_JS_URL: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm',
   DEFAULTS_URL: './data/defaults.json',
   APP_VERSION: '1.0.0',
