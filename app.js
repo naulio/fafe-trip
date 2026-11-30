@@ -9,6 +9,7 @@ import {
 } from './js/store.js';
 import { daysUntil } from './js/finance.js';
 import { destroyCharts } from './js/charts.js';
+import { initEffects, afterRender, dailyCountdown } from './js/effects.js';
 import { esc, icon, refreshIcons, toast, relTime, openModal, avatar } from './js/ui.js';
 import * as dashboard from './js/views/dashboard.js';
 import * as budget from './js/views/budget.js';
@@ -67,6 +68,7 @@ async function boot() {
     history.replaceState(null, '', location.pathname);
   }
   onNotify(toast);
+  initEffects();
   subscribe(() => scheduleRender());
 
   const last = prefs.get('lastGroup');
@@ -248,6 +250,7 @@ function startApp() {
   root.querySelectorAll('[data-theme-toggle]').forEach((b) => b.addEventListener('click', toggleTheme));
   root.querySelectorAll('[data-sync]').forEach((b) => b.addEventListener('click', () => { if (state.mode === 'remote') refresh('*').then(() => toast('Données actualisées', 'success')); }));
   root.querySelector('[data-more]').addEventListener('click', openMoreSheet);
+  setTimeout(() => dailyCountdown(root), 0);
   if (!location.hash.startsWith('#/')) location.hash = '#/dashboard';
   route();
 }
@@ -346,6 +349,7 @@ function renderView(routeChanged) {
   updateChrome();
   // Les listes défilantes internes gardent leur position entre deux rendus
   el.querySelectorAll('.scroll, .sim-results, .places').forEach((s, i) => { if (innerScroll[i]) s.scrollTop = innerScroll[i]; });
+  try { afterRender({ routeId: currentRoute.meta.id, el, routeChanged: routeChanged && lastRenderedRoute !== currentRoute }); } catch (e) { console.error(e); }
 
   if (routeChanged && lastRenderedRoute !== currentRoute) {
     window.scrollTo(0, 0);

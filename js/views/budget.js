@@ -5,6 +5,7 @@ import { savingsScenarios, ratePlan, formatDateFR } from '../finance.js';
 import { fmt, toCents, fmtPct } from '../money.js';
 import { esc, icon, progressBar, segmented, openModal, run, confirmDialog, centsToInput, empty, tip, formValues, bindSeg } from '../ui.js';
 import * as simulator from './simulator.js';
+import { queueFx } from '../effects.js';
 
 export const meta = { id: 'budget', title: 'Mon budget', question: 'Combien me reste-t-il à économiser ?', icon: 'wallet' };
 
@@ -52,7 +53,7 @@ function renderPlan() {
       <section class="card hero hero-budget">
         <div class="hero-main">
           <span class="eyebrow">Reste à économiser</span>
-          <div class="money-hero ${f.remaining ? '' : 'text-ok'}">${f.remaining ? fmt(f.remaining) : 'Objectif atteint'}</div>
+          <div class="money-hero ${f.remaining ? '' : 'text-ok'}" ${f.remaining ? `data-count="budget-remaining" data-cents="${f.remaining}"` : ''}>${f.remaining ? fmt(f.remaining) : 'Objectif atteint'}</div>
           ${progressBar({ confirmed: f.confirmed, planned: f.planned, goal: f.goal })}
           <div class="legend">
             <span><i class="sw sw-c"></i>Confirmé ${fmt(f.confirmed)}</span>
@@ -229,6 +230,7 @@ function fundModal(fund, quick = false) {
           if (isEdit) await updateFund(fund.id, row);
           else await addFund(row);
         }, isEdit ? 'Enregistré' : 'Ajouté');
+        if (ok && quick) queueFx('saved');
         if (ok) close();
       });
       const del = form.querySelector('[data-del]');

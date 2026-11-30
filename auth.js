@@ -1,10 +1,11 @@
 // Écrans d'accès : connexion / inscription / lien magique, création ou adhésion à un groupe, choix du groupe.
 import { humanError } from './supabase.js';
 import { esc, icon, refreshIcons, toast, formValues } from './js/ui.js';
+import { sunrise } from './js/effects.js';
 
 const brandPanel = (defaults) => `
   <div class="auth-brand">
-    <div class="brand big">${logo()}<span>Fafe Trip</span></div>
+    <div class="brand big">${logoAnimated()}<span>Fafe Trip</span></div>
     <p class="auth-tag">Le budget du voyage, ensemble.</p>
     <ul class="auth-facts">
       <li>${icon('users')}<b>${defaults.trip.participants}</b><span>voyageurs</span></li>
@@ -14,6 +15,10 @@ const brandPanel = (defaults) => `
     <img class="auth-art" src="assets/images/route.svg" alt="" aria-hidden="true">
   </div>`;
 
+function logoAnimated() {
+  return `<svg class="logo" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0A62D8"/><circle data-sun cx="44" cy="22" r="8" fill="#F2A33A"/><path d="M8 44 Q20 36 32 44 T56 44 V56 H8 Z" fill="#7FA2F5" opacity=".55"/><path d="M14 46 L26 24 L33 34 L37 29 L48 46 Z" fill="#fff"/><path d="M26 24 L29.5 29.5 L27 31 L24.5 28 Z" fill="#DCE6FF"/></svg>`;
+}
+
 export function logo() {
   return '<img class="logo" src="assets/icons/icon.svg" alt="" width="28" height="28">';
 }
@@ -21,6 +26,7 @@ export function logo() {
 function screen(root, inner, defaults) {
   root.innerHTML = `<div class="auth">${brandPanel(defaults)}<div class="auth-panel">${inner}</div></div>`;
   refreshIcons(root);
+  sunrise(root);
   return root.querySelector('.auth-panel');
 }
 

@@ -5,6 +5,7 @@ import { settle, buildShares } from '../ledger.js';
 import { expensesCSV } from '../snapshot.js';
 import { fmt, toCents, sum, splitEqual } from '../money.js';
 import { formatDateFR } from '../finance.js';
+import { strikeRow } from '../effects.js';
 import { esc, icon, avatar, openModal, run, confirmDialog, centsToInput, empty, segmented, bindSeg, download, formValues, tip } from '../ui.js';
 
 export const meta = { id: 'depenses', title: 'Dépenses', question: 'Qui a payé quoi ?', icon: 'receipt' };
@@ -36,7 +37,7 @@ export function render() {
   <div class="exp-top">
     <div class="kpi"><div class="kpi-label">Collectif</div><div class="kpi-value">${fmt(x.stats.collective)}</div></div>
     <div class="kpi"><div class="kpi-label">Personnel</div><div class="kpi-value">${fmt(x.stats.personal)}</div></div>
-    <div class="kpi"><div class="kpi-label">Mon solde</div><div class="kpi-value ${x.myBalance > 0 ? 'text-ok' : x.myBalance < 0 ? 'text-bad' : ''}">${fmt(x.myBalance, { sign: true })}</div><div class="kpi-sub">${x.myBalance > 0 ? 'on vous doit' : x.myBalance < 0 ? 'vous devez' : "à l'équilibre"}</div></div>
+    <div class="kpi"><div class="kpi-label">Mon solde</div><div class="kpi-value ${x.myBalance > 0 ? 'text-ok' : x.myBalance < 0 ? 'text-bad' : ''}" data-count="exp-balance" data-cents="${x.myBalance}" data-sign>${fmt(x.myBalance, { sign: true })}</div><div class="kpi-sub">${x.myBalance > 0 ? 'on vous doit' : x.myBalance < 0 ? 'vous devez' : "à l'équilibre"}</div></div>
     <div class="action-bar">
       <button class="btn btn-primary" data-add data-write>Ajouter une dépense</button>
       <button class="btn btn-ghost btn-sm" data-csv>Exporter en CSV</button>
@@ -126,6 +127,7 @@ export function render() {
     el.querySelectorAll('[data-settle]').forEach((b) => b.addEventListener('click', async () => {
       const t = transfers[Number(b.dataset.settle)];
       if (await confirmDialog({ title: 'Enregistrer le remboursement ?', text: `${memberName(t.from)} a remboursé ${fmt(t.cents)} à ${memberName(t.to)}.`, confirmLabel: 'Enregistrer' })) {
+        await strikeRow(b.closest('.list-row'));
         run(() => recordSettlement(t.from, t.to, t.cents), 'Remboursement enregistré');
       }
     }));

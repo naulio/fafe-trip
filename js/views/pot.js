@@ -27,7 +27,7 @@ export function render() {
   <section class="card hero hero-budget">
     <div class="hero-main">
       <span class="eyebrow">Argent réellement disponible pour partir</span>
-      <div class="money-hero">${fmt(x.group.confirmed)}</div>
+      <div class="money-hero" data-count="pot-confirmed" data-cents="${x.group.confirmed}">${fmt(x.group.confirmed)}</div>
       ${progressBar({ confirmed: x.group.confirmed, planned: x.group.planned, goal: x.group.budgetMax })}
       <span class="muted small">${fmtPct(realRatio)} du budget maximal (${fmt(x.group.budgetMax)}) · ${fmt(x.group.planned)} prévus en plus</span>
     </div>
@@ -42,7 +42,7 @@ export function render() {
     <header class="card-head"><h3>Cagnotte commune</h3>
       <button class="btn btn-sm btn-primary" data-add data-write>Je verse</button></header>
     <div class="kpis inner">
-      <div class="kpi"><div class="kpi-label">Total confirmé</div><div class="kpi-value text-ok">${fmt(pot.confirmed)}</div></div>
+      <div class="kpi"><div class="kpi-label">Total confirmé</div><div class="kpi-value text-ok" data-count="pot-pot" data-cents="${pot.confirmed}">${fmt(pot.confirmed)}</div></div>
       <div class="kpi"><div class="kpi-label">Prévisionnel ${tip('Confirmé + versé (à confirmer) + promis.')}</div><div class="kpi-value">${fmt(pot.forecast)}</div></div>
       <div class="kpi"><div class="kpi-label">Reste à collecter</div><div class="kpi-value ${pot.toCollect ? 'text-warn' : 'text-ok'}">${fmt(pot.toCollect)}</div></div>
       <div class="kpi"><div class="kpi-label">Objectif</div><div class="kpi-value">${fmt(pot.target)}</div><div class="kpi-sub">${fmt(x.s.potTargetPerPersonCents)} par personne</div></div>
@@ -65,7 +65,7 @@ export function render() {
     <section class="card fill">
       <header class="card-head"><h3>Historique des versements</h3><span class="chip">${history.length}</span></header>
       <div class="scroll">${history.length ? `<ul class="list">${history.map((c) => `
-        <li class="list-row">
+        <li class="list-row" data-cid="${c.id}">
           ${admin ? `<label class="check" title="Confirmé par le trésorier"><input type="checkbox" data-confirm="${c.id}" ${c.status === 'confirmed' ? 'checked' : ''} data-write><span class="box">${icon('check')}</span></label>` : ''}
           ${avatar(memberById(c.member_id))}
           <div class="grow"><b>${esc(memberName(c.member_id))}</b><span class="muted small">${formatDateFR(c.contributed_on, { day: 'numeric', month: 'short', year: 'numeric' })}${c.comment ? ` · ${esc(c.comment)}` : ''}</span></div>

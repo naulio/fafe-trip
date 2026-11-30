@@ -44,17 +44,17 @@ export function render() {
     <div class="hero-stats">
       <div class="hstat">
         <span class="hstat-label"><span class="dot dot-c"></span>Disponible confirmé</span>
-        <b class="money-xl">${fmt(x.group.confirmed)}</b>
+        <b class="money-xl" data-count="dash-confirmed" data-cents="${x.group.confirmed}">${fmt(x.group.confirmed)}</b>
         <span class="muted small">dont ${fmt(saved)} économisés · objectif ${fmt(x.group.goal)}</span>
       </div>
       <div class="hstat">
         <span class="hstat-label"><span class="dot dot-p"></span>Prévu</span>
-        <b class="money-xl">${fmt(x.group.planned)}</b>
+        <b class="money-xl" data-count="dash-planned" data-cents="${x.group.planned}">${fmt(x.group.planned)}</b>
         ${x.group.hypothetical ? `<span class="muted small">+ ${fmt(x.group.hypothetical)} hypothétique, non compté</span>` : '<span class="muted small">pas encore confirmé</span>'}
       </div>
       <div class="hstat">
         <span class="hstat-label"><span class="dot dot-r"></span>Reste à économiser</span>
-        <b class="money-xl ${x.group.remaining ? '' : 'text-ok'}">${fmt(x.group.remaining)}</b>
+        <b class="money-xl ${x.group.remaining ? '' : 'text-ok'}" data-count="dash-remaining" data-cents="${x.group.remaining}">${fmt(x.group.remaining)}</b>
         <span class="muted small">${x.group.reachedCount} sur ${x.group.count} à l'objectif</span>
       </div>
     </div>
