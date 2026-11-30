@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <defs>
+    <pattern id="az" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="none"/>
+      <path d="M10 2 L18 10 L10 18 L2 10 Z" stroke="#ffffff" stroke-opacity=".18" stroke-width="1.2"/>
+      <circle cx="10" cy="10" r="2" fill="#ffffff" fill-opacity=".18"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="320" height="200" rx="20" fill="url(#az)"/>
+  <path d="M40 40 C 90 60, 80 120, 150 120 S 240 150, 280 165" stroke="#F2A33A" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+  <circle cx="40" cy="40" r="8" fill="#ffffff"/>
+  <circle cx="40" cy="40" r="3.5" fill="#2251C9"/>
+  <circle cx="280" cy="165" r="10" fill="#F2A33A"/>
+  <circle cx="280" cy="165" r="4" fill="#ffffff"/>
+  <text x="54" y="36" fill="#ffffff" fill-opacity=".85" font-family="Inter, sans-serif" font-size="12" font-weight="600">Paris</text>
+  <text x="214" y="190" fill="#ffffff" fill-opacity=".85" font-family="Inter, sans-serif" font-size="12" font-weight="600">Fafe · Minho</text>
+</svg>

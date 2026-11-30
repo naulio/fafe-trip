@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "_note": "Source unique des valeurs par défaut (app web + Excel). Montants en centimes (…Cents). Prix unitaires (€/L, €/kg) en euros décimaux.",
+  "trip": {
+    "name": "Fafe Trip",
+    "destination": "Fafe, Minho (Portugal)",
+    "origin": "Paris",
+    "year": 2027,
+    "startMonthDay": "07-16",
+    "endMonthDay": "07-30",
+    "participants": 13,
+    "budgetPerPersonCents": 60000,
+    "potTargetPerPersonCents": 25000,
+    "accommodationPaid": true,
+    "maxGoalWarningCents": 60000
+  },
+  "fundKinds": [
+    { "id": "available", "label": "Argent disponible", "defaultStatus": "confirmed" },
+    { "id": "reserved", "label": "Réservé au voyage", "defaultStatus": "confirmed" },
+    { "id": "saving", "label": "Économie réalisée", "defaultStatus": "confirmed" },
+    { "id": "future", "label": "Épargne à venir", "defaultStatus": "planned" },
+    { "id": "incoming", "label": "Argent à recevoir", "defaultStatus": "planned" },
+    { "id": "extra", "label": "Contribution supplémentaire", "defaultStatus": "hypothetical" }
+  ],
+  "fundStatuses": [
+    { "id": "confirmed", "label": "Confirmé" },
+    { "id": "planned", "label": "Prévu" },
+    { "id": "hypothetical", "label": "Hypothétique" }
+  ],
+  "savingsRatePresets": [
+    { "id": "w20", "label": "20 € / semaine", "amountCents": 2000, "period": "week" },
+    { "id": "m50", "label": "50 € / mois", "amountCents": 5000, "period": "month" },
+    { "id": "m100", "label": "100 € / mois", "amountCents": 10000, "period": "month" }
+  ],
+  "savingsScenarios": [
+    { "id": "min", "label": "Minimale", "monthsEarly": 0, "hint": "Objectif atteint le jour du départ" },
+    { "id": "comfort", "label": "Confortable", "monthsEarly": 1, "hint": "Objectif atteint 1 mois avant" },
+    { "id": "max", "label": "Maximale", "monthsEarly": 2, "hint": "Objectif atteint 2 mois avant" }
+  ],
+  "expenseCategories": [
+    { "id": "courses", "label": "Courses", "icon": "shopping-cart", "color": "#2F7D5B" },
+    { "id": "restaurants", "label": "Restaurants", "icon": "utensils", "color": "#D9822B" },
+    { "id": "transport", "label": "Transport", "icon": "bus", "color": "#3A62C9" },
+    { "id": "essence", "label": "Essence", "icon": "fuel", "color": "#7A5AC8" },
+    { "id": "peages", "label": "Péages", "icon": "milestone", "color": "#5B6B82" },
+    { "id": "activites", "label": "Activités", "icon": "ticket", "color": "#C2477A" },
+    { "id": "sorties", "label": "Sorties", "icon": "party-popper", "color": "#B8892A" },
+    { "id": "autres", "label": "Autres", "icon": "package", "color": "#7D8794" }
+  ],
+  "budgetScenarios": {
+    "eco": {
+      "label": "Économique",
+      "participants": 13,
+      "budgetPerPersonCents": 60000,
+      "transportSource": "custom",
+      "vehicles": 3,
+      "fuelPricePerL": 1.65,
+      "consumptionL100": 7,
+      "tollsCents": 48000,
+      "parkingCents": 2000,
+      "groceriesPerPersonCents": 11000,
+      "restaurantsCount": 3,
+      "restaurantAvgCents": 1200,
+      "cafesCount": 10,
+      "cafeAvgCents": 120,
+      "localTransportPerPersonCents": 1500,
+      "activitiesPerPersonCents": 2500,
+      "outingsPerPersonCents": 1500,
+      "reservePerPersonCents": 5000,
+      "include": { "restaurants": true, "cafes": true, "activities": true, "outings": true, "parking": true }
+    },
+    "balanced": {
+      "label": "Équilibré",
+      "participants": 13,
+      "budgetPerPersonCents": 60000,
+      "transportSource": "custom",
+      "vehicles": 3,
+      "fuelPricePerL": 1.75,
+      "consumptionL100": 8,
+      "tollsCents": 48000,
+      "parkingCents": 4000,
+      "groceriesPerPersonCents": 13000,
+      "restaurantsCount": 5,
+      "restaurantAvgCents": 1400,
+      "cafesCount": 15,
+      "cafeAvgCents": 130,
+      "localTransportPerPersonCents": 2200,
+      "activitiesPerPersonCents": 3800,
+      "outingsPerPersonCents": 2500,
+      "reservePerPersonCents": 5000,
+      "include": { "restaurants": true, "cafes": true, "activities": true, "outings": true, "parking": true }
+    },
+    "comfort": {
+      "label": "Confortable",
+      "participants": 13,
+      "budgetPerPersonCents": 60000,
+      "transportSource": "custom",
+      "vehicles": 3,
+      "fuelPricePerL": 1.85,
+      "consumptionL100": 9,
+      "tollsCents": 48000,
+      "parkingCents": 8000,
+      "groceriesPerPersonCents": 15000,
+      "restaurantsCount": 6,
+      "restaurantAvgCents": 1500,
+      "cafesCount": 20,
+      "cafeAvgCents": 150,
+      "localTransportPerPersonCents": 3000,
+      "activitiesPerPersonCents": 5000,
+      "outingsPerPersonCents": 4000,
+      "reservePerPersonCents": 5000,
+      "include": { "restaurants": true, "cafes": true, "activities": true, "outings": true, "parking": true }
+    }
+  },
+  "activeBudgetScenario": "balanced",
+  "transport": {
+    "legsKmOneWay": { "fr": 790, "es": 650, "pt": 79 },
+    "localKmPerVehicle": 400,
+    "fuelPrices": {
+      "fr": { "petrol": 1.85, "diesel": 1.72 },
+      "es": { "petrol": 1.58, "diesel": 1.50 },
+      "pt": { "petrol": 1.82, "diesel": 1.66 }
+    },
+    "fuelStrategy": "distance",
+    "vehicles": [
+      { "id": "v1", "name": "Voiture 1", "model": "Peugeot 807", "fuel": "diesel", "consumptionL100": 7, "tankL": 80, "tollsOneWayCents": { "fr": 6500, "es": 500, "pt": 1000 }, "manualLiters": { "fr": 0, "es": 0, "pt": 0 } },
+      { "id": "v2", "name": "Voiture 2", "model": "Peugeot 807", "fuel": "diesel", "consumptionL100": 7, "tankL": 80, "tollsOneWayCents": { "fr": 6500, "es": 500, "pt": 1000 }, "manualLiters": { "fr": 0, "es": 0, "pt": 0 } },
+      { "id": "v3", "name": "Voiture 3", "model": "Peugeot 807", "fuel": "petrol", "consumptionL100": 9, "tankL": 80, "tollsOneWayCents": { "fr": 6500, "es": 500, "pt": 1000 }, "manualLiters": { "fr": 0, "es": 0, "pt": 0 } }
+    ],
+    "seatAssignmentBySlot": { "1": "v1", "2": "v1", "3": "v1", "4": "v1", "5": "v1", "6": "v2", "7": "v2", "8": "v2", "9": "v2", "10": "v3", "11": "v3", "12": "v3", "13": "v3" },
+    "parkingCents": 3000,
+    "extraCents": 0,
+    "splitMode": "per_vehicle",
+    "carHoursOneWay": 15,
+    "plane": {
+      "ticketCents": 24000,
+      "ticketRangeCents": [21500, 27000],
+      "checkedBags": 7,
+      "bagPriceCents": 6000,
+      "rentalType": "cars3",
+      "rentalOptions": {
+        "cars3": { "label": "3 voitures", "vehicles": 3, "consumptionL100": 6.5, "fuel": "diesel", "defaultCents": 140000 },
+        "minibus2": { "label": "2 minibus 7 places", "vehicles": 2, "consumptionL100": 8.5, "fuel": "diesel", "defaultCents": 190000 }
+      },
+      "rentalCents": 140000,
+      "rentalRangeCents": [120000, 210000],
+      "airportKmRoundTrip": 150,
+      "localTollsCents": 2000,
+      "parkingCents": 3000,
+      "airportTransferPerPersonCents": 2000,
+      "doorToDoorHours": 7
+    }
+  },
+  "checklists": [
+    {
+      "id": "admin",
+      "label": "Administratif & route",
+      "icon": "file-check",
+      "sections": [
+        { "title": "Documents", "personal": true, "items": ["Carte d'identité ou passeport", "Permis de conduire", "Carte européenne d'assurance maladie", "Assurance voyage", "Carte bancaire"] },
+        { "title": "Véhicules", "personal": false, "items": ["Assurance automobile", "Pneus", "Pression des pneus", "Huile", "Liquide de refroidissement", "Freins", "Contrôle technique", "Documents des véhicules", "Badge télépéage"] },
+        { "title": "Route", "personal": false, "items": ["Vérification des péages France", "Vérification des péages Espagne", "Vérification des péages Portugal", "Préparation de l'itinéraire", "Organisation des conducteurs"] }
+      ]
+    },
+    {
+      "id": "bagages",
+      "label": "Valises & plage",
+      "icon": "luggage",
+      "sections": [
+        { "title": "Vêtements", "personal": true, "items": ["Vêtements", "Sous-vêtements", "Maillots de bain", "Chaussures", "Tongs"] },
+        { "title": "Plage", "personal": true, "items": ["Serviettes", "Lunettes de soleil", "Crème solaire", "Sac de plage", "Gourde"] },
+        { "title": "Électronique & divers", "personal": true, "items": ["Chargeurs", "Batteries externes", "Écouteurs", "Lunettes de vue si nécessaire"] }
+      ]
+    },
+    {
+      "id": "courses",
+      "label": "Courses & pharmacie",
+      "icon": "shopping-basket",
+      "sections": [
+        { "title": "Alimentation", "personal": false, "items": ["Eau", "Pâtes", "Riz", "Conserves", "Légumes", "Fruits", "Pain", "Lait", "Œufs", "Céréales", "Viande", "Produits surgelés", "Huile", "Sel", "Épices"] },
+        { "title": "Maison & hygiène", "personal": false, "items": ["Papier toilette", "Essuie-tout", "Liquide vaisselle", "Sacs-poubelle", "Savon", "Dentifrice"] },
+        { "title": "Pharmacie", "personal": false, "items": ["Pansements", "Désinfectant", "Antiseptique", "Thermomètre", "Protection solaire", "Répulsif anti-moustiques"] },
+        { "title": "Pharmacie perso", "personal": true, "items": ["Médicaments personnels"] }
+      ]
+    }
+  ],
+  "planning": [
+    { "title": "Départ et arrivée", "activity": { "time": "05:00", "title": "Départ de Paris", "place": "Paris → Fafe", "budgetCents": 0 } },
+    { "title": "Installation et courses", "activity": { "time": "10:00", "title": "Grandes courses de la semaine", "place": "Supermarché (Fafe)", "budgetCents": 0 } },
+    { "title": "Découverte de Fafe", "activity": { "time": "10:30", "title": "Balade dans le centre de Fafe", "place": "Fafe", "budgetCents": 0 } },
+    { "title": "Braga", "activity": { "time": "09:30", "title": "Bom Jesus do Monte et centre historique", "place": "Braga", "budgetCents": 500 } },
+    { "title": "Journée détente", "activity": null },
+    { "title": "Guimarães", "activity": { "time": "10:00", "title": "Centre historique et château", "place": "Guimarães", "budgetCents": 500 } },
+    { "title": "Activités libres", "activity": null },
+    { "title": "Porto", "activity": { "time": "09:00", "title": "Ribeira, pont Dom Luís I, Gaia", "place": "Porto", "budgetCents": 1500 } },
+    { "title": "Repos", "activity": null },
+    { "title": "Plage à Esposende", "activity": { "time": "10:00", "title": "Journée plage", "place": "Esposende", "budgetCents": 500 } },
+    { "title": "Plage à Póvoa de Varzim", "activity": { "time": "10:00", "title": "Journée plage", "place": "Póvoa de Varzim", "budgetCents": 500 } },
+    { "title": "Journée libre", "activity": null },
+    { "title": "Journée libre", "activity": null },
+    { "title": "Dernière journée complète", "activity": { "time": "20:00", "title": "Dîner de groupe", "place": "Fafe", "budgetCents": 1500 } },
+    { "title": "Retour", "activity": { "time": "06:00", "title": "Départ vers Paris", "place": "Fafe → Paris", "budgetCents": 0 } }
+  ],
+  "menus": {
+    "people": 13,
+    "budgetCents": 169000,
+    "mealTypes": [
+      { "id": "breakfast", "label": "Petit-déjeuner" },
+      { "id": "lunch", "label": "Déjeuner" },
+      { "id": "dinner", "label": "Dîner" },
+      { "id": "quick", "label": "Repas rapide" },
+      { "id": "picnic", "label": "À emporter" }
+    ],
+    "recipes": [
+      { "id": "r-breakfast", "name": "Petit-déjeuner maison", "type": "breakfast", "times": 14, "ingredients": [
+        { "name": "Pain", "unit": "kg", "qtyPerPerson": 0.08, "unitPrice": 2.2 },
+        { "name": "Lait", "unit": "L", "qtyPerPerson": 0.2, "unitPrice": 0.85 },
+        { "name": "Céréales", "unit": "kg", "qtyPerPerson": 0.04, "unitPrice": 4.0 },
+        { "name": "Confiture / beurre", "unit": "kg", "qtyPerPerson": 0.02, "unitPrice": 6.0 },
+        { "name": "Café / thé", "unit": "kg", "qtyPerPerson": 0.01, "unitPrice": 9.0 },
+        { "name": "Fruits", "unit": "kg", "qtyPerPerson": 0.12, "unitPrice": 1.8 }
+      ] },
+      { "id": "r-carbonara", "name": "Pâtes carbonara", "type": "dinner", "times": 2, "ingredients": [
+        { "name": "Pâtes", "unit": "kg", "qtyPerPerson": 0.125, "unitPrice": 1.2 },
+        { "name": "Lardons", "unit": "kg", "qtyPerPerson": 0.06, "unitPrice": 8.0 },
+        { "name": "Œufs", "unit": "pièce", "qtyPerPerson": 1, "unitPrice": 0.25 },
+        { "name": "Crème", "unit": "L", "qtyPerPerson": 0.05, "unitPrice": 3.0 },
+        { "name": "Fromage râpé", "unit": "kg", "qtyPerPerson": 0.02, "unitPrice": 10.0 }
+      ] },
+      { "id": "r-riz-poulet", "name": "Riz au poulet", "type": "dinner", "times": 2, "ingredients": [
+        { "name": "Riz", "unit": "kg", "qtyPerPerson": 0.09, "unitPrice": 1.5 },
+        { "name": "Poulet", "unit": "kg", "qtyPerPerson": 0.15, "unitPrice": 6.5 },
+        { "name": "Légumes", "unit": "kg", "qtyPerPerson": 0.15, "unitPrice": 2.0 },
+        { "name": "Épices / bouillon", "unit": "lot", "qtyPerPerson": 0.1, "unitPrice": 1.5 }
+      ] },
+      { "id": "r-wraps", "name": "Wraps", "type": "lunch", "times": 2, "ingredients": [
+        { "name": "Tortillas", "unit": "pièce", "qtyPerPerson": 2, "unitPrice": 0.22 },
+        { "name": "Poulet", "unit": "kg", "qtyPerPerson": 0.1, "unitPrice": 6.5 },
+        { "name": "Salade", "unit": "kg", "qtyPerPerson": 0.05, "unitPrice": 3.0 },
+        { "name": "Tomates", "unit": "kg", "qtyPerPerson": 0.08, "unitPrice": 2.0 },
+        { "name": "Sauce", "unit": "kg", "qtyPerPerson": 0.03, "unitPrice": 4.0 }
+      ] },
+      { "id": "r-salade", "name": "Salade composée", "type": "lunch", "times": 3, "ingredients": [
+        { "name": "Salade", "unit": "kg", "qtyPerPerson": 0.06, "unitPrice": 3.0 },
+        { "name": "Tomates", "unit": "kg", "qtyPerPerson": 0.1, "unitPrice": 2.0 },
+        { "name": "Thon (conserve)", "unit": "kg", "qtyPerPerson": 0.05, "unitPrice": 11.0 },
+        { "name": "Maïs (conserve)", "unit": "kg", "qtyPerPerson": 0.05, "unitPrice": 2.5 },
+        { "name": "Œufs", "unit": "pièce", "qtyPerPerson": 1, "unitPrice": 0.25 },
+        { "name": "Pain", "unit": "kg", "qtyPerPerson": 0.05, "unitPrice": 2.2 }
+      ] },
+      { "id": "r-omelette", "name": "Omelettes pommes de terre", "type": "dinner", "times": 1, "ingredients": [
+        { "name": "Œufs", "unit": "pièce", "qtyPerPerson": 3, "unitPrice": 0.25 },
+        { "name": "Pommes de terre", "unit": "kg", "qtyPerPerson": 0.15, "unitPrice": 1.0 },
+        { "name": "Fromage", "unit": "kg", "qtyPerPerson": 0.03, "unitPrice": 9.0 },
+        { "name": "Salade", "unit": "kg", "qtyPerPerson": 0.04, "unitPrice": 3.0 }
+      ] },
+      { "id": "r-burgers", "name": "Burgers maison", "type": "dinner", "times": 1, "ingredients": [
+        { "name": "Pains burger", "unit": "pièce", "qtyPerPerson": 1, "unitPrice": 0.35 },
+        { "name": "Steak haché", "unit": "kg", "qtyPerPerson": 0.15, "unitPrice": 9.0 },
+        { "name": "Fromage tranches", "unit": "pièce", "qtyPerPerson": 1, "unitPrice": 0.15 },
+        { "name": "Tomates", "unit": "kg", "qtyPerPerson": 0.05, "unitPrice": 2.0 },
+        { "name": "Pommes de terre", "unit": "kg", "qtyPerPerson": 0.2, "unitPrice": 1.0 }
+      ] },
+      { "id": "r-bbq", "name": "Barbecue", "type": "dinner", "times": 2, "ingredients": [
+        { "name": "Saucisses / brochettes", "unit": "kg", "qtyPerPerson": 0.25, "unitPrice": 6.5 },
+        { "name": "Pain", "unit": "kg", "qtyPerPerson": 0.08, "unitPrice": 2.2 },
+        { "name": "Salade", "unit": "kg", "qtyPerPerson": 0.05, "unitPrice": 3.0 },
+        { "name": "Charbon", "unit": "kg", "qtyPerPerson": 0.3, "unitPrice": 1.6 }
+      ] },
+      { "id": "r-tomate", "name": "Pâtes sauce tomate", "type": "dinner", "times": 2, "ingredients": [
+        { "name": "Pâtes", "unit": "kg", "qtyPerPerson": 0.125, "unitPrice": 1.2 },
+        { "name": "Sauce tomate", "unit": "kg", "qtyPerPerson": 0.1, "unitPrice": 2.5 },
+        { "name": "Fromage râpé", "unit": "kg", "qtyPerPerson": 0.02, "unitPrice": 10.0 }
+      ] },
+      { "id": "r-sandwich", "name": "Sandwichs (excursion)", "type": "picnic", "times": 5, "ingredients": [
+        { "name": "Pain", "unit": "kg", "qtyPerPerson": 0.15, "unitPrice": 2.2 },
+        { "name": "Jambon", "unit": "kg", "qtyPerPerson": 0.05, "unitPrice": 10.0 },
+        { "name": "Fromage", "unit": "kg", "qtyPerPerson": 0.03, "unitPrice": 9.0 },
+        { "name": "Fruits", "unit": "kg", "qtyPerPerson": 0.15, "unitPrice": 1.8 },
+        { "name": "Eau", "unit": "L", "qtyPerPerson": 1, "unitPrice": 0.3 }
+      ] },
+      { "id": "r-pdt", "name": "Pommes de terre et légumes", "type": "quick", "times": 2, "ingredients": [
+        { "name": "Pommes de terre", "unit": "kg", "qtyPerPerson": 0.3, "unitPrice": 1.0 },
+        { "name": "Légumes", "unit": "kg", "qtyPerPerson": 0.2, "unitPrice": 2.0 },
+        { "name": "Saucisses / brochettes", "unit": "kg", "qtyPerPerson": 0.1, "unitPrice": 6.5 }
+      ] }
+    ]
+  },
+  "guide": {
+    "places": [
+      { "id": "fafe", "name": "Fafe", "km": 0, "minutes": 0, "type": "Ville de séjour", "budgetPerPersonCents": 0, "activities": ["Centre-ville et jardins", "Marchés locaux", "Soirées en terrasse"], "free": ["Balades en ville", "Randonnées autour de la ville"], "verified": false },
+      { "id": "guimaraes", "name": "Guimarães", "km": 15, "minutes": 20, "type": "Patrimoine", "budgetPerPersonCents": 1000, "activities": ["Centre historique (UNESCO)", "Château de Guimarães", "Palais des Ducs de Bragance"], "free": ["Centre historique", "Extérieurs du château"], "verified": false },
+      { "id": "braga", "name": "Braga", "km": 35, "minutes": 35, "type": "Ville & sanctuaire", "budgetPerPersonCents": 1500, "activities": ["Sanctuaire du Bom Jesus do Monte", "Cathédrale (Sé)", "Centre piéton"], "free": ["Escalier du Bom Jesus à pied", "Jardins et centre"], "verified": false },
+      { "id": "porto", "name": "Porto", "km": 75, "minutes": 60, "type": "Grande ville", "budgetPerPersonCents": 3000, "activities": ["Ribeira", "Pont Dom Luís I", "Caves de Vila Nova de Gaia"], "free": ["Ribeira et quais", "Jardins du Palácio de Cristal", "Traversée du pont à pied"], "verified": false },
+      { "id": "esposende", "name": "Esposende", "km": 75, "minutes": 60, "type": "Plage", "budgetPerPersonCents": 1000, "activities": ["Plages de l'Atlantique", "Embouchure du Cávado"], "free": ["Plages", "Promenade en bord de mer"], "verified": false },
+      { "id": "povoa", "name": "Póvoa de Varzim", "km": 70, "minutes": 55, "type": "Plage & ville", "budgetPerPersonCents": 1000, "activities": ["Longues plages", "Front de mer", "Vieille ville"], "free": ["Plages", "Front de mer"], "verified": false }
+    ],
+    "tips": [
+      { "icon": "fuel", "title": "Plein en Espagne", "text": "Carburant souvent moins cher : simulez-le dans Transport." },
+      { "icon": "shopping-cart", "title": "Grandes surfaces", "text": "Pingo Doce, Continente, Lidl : courses groupées." },
+      { "icon": "chef-hat", "title": "Cuisiner en groupe", "text": "Un dîner maison revient bien moins cher qu'un restaurant." },
+      { "icon": "waves", "title": "Plages gratuites", "text": "Esposende et Póvoa de Varzim : accès libre." },
+      { "icon": "milestone", "title": "Péages anticipés", "text": "Portugal : télépéage ou enregistrement de plaque avant le passage." },
+      { "icon": "users", "title": "Frais mutualisés", "text": "Covoiturage local et partage des dépenses dans Dépenses." }
+    ]
+  }
+}

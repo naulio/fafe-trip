@@ -1,0 +1,30 @@
+# Secrets et configurations locales (ne jamais versionner la clé service_role)
+.env
+.env.*
+*.local.js
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Excel : fichiers temporaires et générations personnelles (le classeur par défaut est versionné)
+~$*.xlsx
+excel/*_TEST.xlsx
+excel/export*.json
+sauvegarde*.json
+fafe-trip-sauvegarde-*.json
+fafe-trip-avant-restauration-*.json
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Livre d'effets : outil de revue local, non publié
+design/

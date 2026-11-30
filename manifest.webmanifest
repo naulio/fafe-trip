@@ -1,0 +1,14 @@
+{
+  "name": "Fafe Trip",
+  "short_name": "Fafe Trip",
+  "description": "Budget, cagnotte, dépenses et organisation du voyage à Fafe.",
+  "start_url": "./#/dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F4EF",
+  "theme_color": "#2251C9",
+  "lang": "fr",
+  "icons": [
+    { "src": "assets/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
