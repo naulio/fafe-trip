@@ -253,6 +253,12 @@ create trigger checks_group before insert on public.checklist_checks
 -- ---------------------------------------------------------------------
 -- 4. PRIVILÈGES (colonnes modifiables)
 -- ---------------------------------------------------------------------
+-- Les projets Supabase récents n'accordent plus ces droits automatiquement : on les donne explicitement
+-- (les règles RLS ci-dessous filtrent ensuite ligne par ligne).
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.funds, public.contributions, public.expenses,
+  public.checklist_items, public.checklist_checks, public.plan_items, public.shared_docs to authenticated;
+grant select on public.groups, public.members to authenticated;
 revoke all on all tables in schema public from anon;
 revoke insert, update, delete on public.groups  from authenticated;
 grant  update (name) on public.groups to authenticated;
