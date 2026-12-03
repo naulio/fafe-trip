@@ -205,6 +205,7 @@ export function savingsScenarios(remainingCents, todayIso, departureIso, scenari
 
 // ---------- Simulateur de budget ----------
 export const SIM_LINES = [
+  { id: 'lodging', label: 'Logement', cat: 'logement' },
   { id: 'fuel', label: 'Carburant', cat: 'essence' },
   { id: 'tolls', label: 'Péages', cat: 'peages' },
   { id: 'parking', label: 'Parking & frais', cat: 'transport' },
@@ -226,6 +227,7 @@ export function simulateBudget(sc, ext = {}) {
   const inc = sc.include || {};
   const on = (k) => inc[k] !== false;
   const v = {};
+  v.lodging = Math.max(0, safeInt(sc.lodgingCents));
   if (sc.transportSource === 'car' && ext.car) {
     v.fuel = safeInt(ext.car.fuelCents);
     v.tolls = safeInt(ext.car.tollsCents);

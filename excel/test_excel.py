@@ -120,12 +120,13 @@ def main() -> int:
 
     dash = wb["DASHBOARD"]
     cats = {c["id"]: c["label"] for c in generate_excel.load_json(generate_excel.DEFAULTS)["expenseCategories"]}
-    for r in range(17, 25):
+    tot_r = 17 + len(cats)
+    for r in range(17, tot_r):
         lab = dash.cell(r, 1).value
         cid = next(k for k, v in cats.items() if v == lab)
         check(f"Prévu {lab}", cell("DASHBOARD", f"B{r}"), exp["planned"].get(cid, 0))
         check(f"Réel {lab}", cell("DASHBOARD", f"C{r}"), exp["spending"]["byCategory"].get(cid, 0))
-    check("Dashboard : dépenses réelles", cell("DASHBOARD", "C25"), exp["spending"]["total"])
+    check("Dashboard : dépenses réelles", cell("DASHBOARD", f"C{tot_r}"), exp["spending"]["total"])
 
     pc = wb["PLANNING & COURSES"]
     mt = next(r for r in range(20, 200) if pc.cell(r, 1).value == "TOTAL")

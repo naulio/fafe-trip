@@ -70,7 +70,7 @@ create table if not exists public.expenses (
   amount_cents  bigint not null check (amount_cents > 0 and amount_cents <= 100000000),
   spent_on      date not null default current_date,
   payer_id      uuid not null references public.members(id) on delete cascade,
-  category      text not null check (category in ('courses','restaurants','transport','essence','peages','activites','sorties','autres','remboursement')),
+  category      text not null check (category in ('logement','courses','restaurants','transport','essence','peages','activites','sorties','autres','remboursement')),
   description   text check (char_length(description) <= 280),
   scope         text not null default 'collective' check (scope in ('collective','personal')),
   split_mode    text not null default 'equal' check (split_mode in ('equal','custom')),

@@ -724,6 +724,7 @@ def sheet_dashboard(wb, model, ep, tr, dep, plan, categories):
     sc = model["scenario"]
     title(ws, f"FAFE TRIP {trip['year']} — DASHBOARD", "Où en sommes-nous ? Cellules jaunes : hypothèses modifiables. Tout le reste est calculé à partir des autres onglets.", 12)
     tot = ep["tot"]
+    tot_r = 17 + len(categories)  # ligne TOTAL du tableau prévu / réel
 
     section(ws, 3, 1, "Paramètres")
     params = [
@@ -744,8 +745,8 @@ def sheet_dashboard(wb, model, ep, tr, dep, plan, categories):
         ("Total prévu (non confirmé)", f"='ÉPARGNE'!E{tot}", EUR),
         ("Reste à économiser", f"='ÉPARGNE'!H{tot}", EUR),
         ("Progression des économies", f"='ÉPARGNE'!L{tot}", PCT),
-        ("Dépenses prévues", "=B25", EUR),
-        ("Dépenses réelles", "=C25", EUR),
+        ("Dépenses prévues", f"=B{tot_r}", EUR),
+        ("Dépenses réelles", f"=C{tot_r}", EUR),
         ("Reste à vivre (confirmé − réel)", "=E4-E9", EUR),
         ("Marge de sécurité (budget − prévu)", "=B6-E8", EUR),
         ("Marge / personne", "=IF(B4>0,E11/B4,0)", EUR),
@@ -771,19 +772,21 @@ def sheet_dashboard(wb, model, ep, tr, dep, plan, categories):
         ("Déplacements locaux", euros(sc["localTransportPerPersonCents"]), EUR),
         ("Activités", euros(sc["activitiesPerPersonCents"]), EUR),
         ("Sorties", euros(sc["outingsPerPersonCents"]), EUR),
+        ("Logement (total groupe)", euros(sc.get("lodgingCents", 0)), EUR),
     ]
     for i, (lab, v, fmt) in enumerate(hyp):
         label(ws, 4 + i, 7, lab)
         inp(ws, 4 + i, 8, v, fmt)
     dv = DataValidation(type="decimal", operator="greaterThanOrEqual", formula1="0", showErrorMessage=True, error="Valeur positive attendue")
     ws.add_data_validation(dv)
-    dv.add("H4:H11")
+    dv.add("H4:H12")
     dv.add("B5")
     dv.add("B9")
 
     section(ws, 15, 1, "Budget prévu / réel (groupe)")
     header(ws, 16, 1, ["Catégorie", "Prévu", "Réel", "Écart", "% consommé"])
     plan_f = {
+        "logement": "=H12",
         "courses": "=H4*$B$4",
         "restaurants": "=(H5*H6+H7*H8)*$B$4",
         "transport": "=TRANSPORT!I6+TRANSPORT!I7+H9*$B$4",
@@ -802,13 +805,13 @@ def sheet_dashboard(wb, model, ep, tr, dep, plan, categories):
         calc(ws, r, 4, f"=C{r}-B{r}", EUR)
         calc(ws, r, 5, f"=IF(B{r}>0,C{r}/B{r},0)", PCT)
     last = 16 + len(categories)
-    assert last + 1 == 25, "Les indicateurs E8/E9 pointent vers la ligne 25"
-    label(ws, 25, 1, "TOTAL", bold=True)
+    assert last + 1 == tot_r
+    label(ws, tot_r, 1, "TOTAL", bold=True)
     for c in range(2, 5):
         L = col(c)
-        calc(ws, 25, c, f"=SUM({L}17:{L}{last})", EUR)
-    calc(ws, 25, 5, "=IF(B25>0,C25/B25,0)", PCT)
-    total_row(ws, 25, 1, 5)
+        calc(ws, tot_r, c, f"=SUM({L}17:{L}{last})", EUR)
+    calc(ws, tot_r, 5, f"=IF(B{tot_r}>0,C{tot_r}/B{tot_r},0)", PCT)
+    total_row(ws, tot_r, 1, 5)
     ws.conditional_formatting.add(f"C17:C{last}", FormulaRule(formula=["AND(B17>0,C17>B17)"], fill=FILL_BAD))
     ws.conditional_formatting.add(f"E17:E{last}", ColorScaleRule(start_type="num", start_value=0, start_color="D9F2E4",
                                                                  mid_type="num", mid_value=0.8, mid_color="FDEBC8",

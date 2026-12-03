@@ -44,7 +44,7 @@ export function render(ctx) {
         ${docField({ path: 'budgetPerPersonCents', type: 'cents', value: s.budgetPerPersonCents, label: 'Budget maximal par personne', unit: '€', step: 10 })}
         ${docField({ path: 'potTargetPerPersonCents', type: 'cents', value: s.potTargetPerPersonCents, label: 'Objectif cagnotte par personne', unit: '€', step: 5 })}
       </div>
-      <p class="muted small">Budget collectif : ${fmt(s.budgetPerPersonCents * state.members.length)} pour ${state.members.length} participants. Hébergement déjà payé, hors budget.</p>
+      <p class="muted small">Budget collectif : ${fmt(s.budgetPerPersonCents * state.members.length)} pour ${state.members.length} participants. Logement compris dans ce budget.</p>
     </fieldset>
   </section>
   </div>

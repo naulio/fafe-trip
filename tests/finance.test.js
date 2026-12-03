@@ -167,7 +167,8 @@ test('simulateBudget : scénario équilibré cohérent', () => {
   const sc = defaults.budgetScenarios.balanced;
   const r = simulateBudget(sc, { distanceKm: 3038 });
   assert.equal(r.participants, 13);
-  assert.equal(r.budget, 780000);
+  assert.equal(r.budget, 1170000);
+  assert.equal(r.lines.find((l) => l.id === 'lodging').cents, sc.lodgingCents);
   const fuel = mulRate((3 * 3038 * 8) / 100, 1.75);
   assert.equal(r.lines.find((l) => l.id === 'fuel').cents, fuel);
   assert.equal(r.estimated, sum(r.lines.map((l) => l.cents)));

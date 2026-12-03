@@ -8,6 +8,7 @@ const PARAMS = [
   { group: 'Groupe', icon: 'users', items: [
     { k: 'participants', label: 'Participants', type: 'num', min: 1, max: 30, step: 1 },
     { k: 'budgetPerPersonCents', label: 'Budget par personne', type: 'cents', min: 200, max: 1200, step: 10 },
+    { k: 'lodgingCents', label: 'Logement (total groupe)', type: 'cents', min: 0, max: 9000, step: 50, hint: 'Prix total de la maison pour le séjour, frais compris.' },
   ] },
   { group: 'Transport (groupe)', icon: 'car', source: true, items: [
     { k: 'vehicles', label: 'Véhicules', type: 'num', min: 1, max: 6, step: 1 },
