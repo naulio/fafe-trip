@@ -3,16 +3,16 @@
   "_note": "Source unique des valeurs par défaut (app web + Excel). Montants en centimes (…Cents). Prix unitaires (€/L, €/kg) en euros décimaux.",
   "trip": {
     "name": "Fafe Trip",
-    "destination": "Fafe, Minho (Portugal)",
+    "destination": "Cotobade (Pontevedra), Galice",
     "origin": "Paris",
     "year": 2027,
     "startMonthDay": "07-16",
-    "endMonthDay": "07-30",
+    "endMonthDay": "07-23",
     "participants": 13,
-    "budgetPerPersonCents": 90000,
-    "potTargetPerPersonCents": 25000,
+    "budgetPerPersonCents": 60000,
+    "potTargetPerPersonCents": 15000,
     "accommodationPaid": false,
-    "maxGoalWarningCents": 90000
+    "maxGoalWarningCents": 60000
   },
   "fundKinds": [
     {
@@ -160,23 +160,23 @@
     "eco": {
       "label": "Économique",
       "participants": 13,
-      "budgetPerPersonCents": 90000,
-      "lodgingCents": 436800,
+      "budgetPerPersonCents": 60000,
+      "lodgingCents": 327600,
       "transportSource": "custom",
       "vehicles": 3,
       "fuelPricePerL": 1.65,
       "consumptionL100": 7,
-      "tollsCents": 48000,
+      "tollsCents": 42000,
       "parkingCents": 2000,
-      "groceriesPerPersonCents": 11000,
-      "restaurantsCount": 3,
+      "groceriesPerPersonCents": 6000,
+      "restaurantsCount": 2,
       "restaurantAvgCents": 1200,
-      "cafesCount": 10,
+      "cafesCount": 6,
       "cafeAvgCents": 120,
-      "localTransportPerPersonCents": 1500,
-      "activitiesPerPersonCents": 2500,
-      "outingsPerPersonCents": 1500,
-      "reservePerPersonCents": 5000,
+      "localTransportPerPersonCents": 1000,
+      "activitiesPerPersonCents": 1500,
+      "outingsPerPersonCents": 1000,
+      "reservePerPersonCents": 3000,
       "include": {
         "restaurants": true,
         "cafes": true,
@@ -188,23 +188,23 @@
     "balanced": {
       "label": "Équilibré",
       "participants": 13,
-      "budgetPerPersonCents": 90000,
-      "lodgingCents": 494100,
+      "budgetPerPersonCents": 60000,
+      "lodgingCents": 327600,
       "transportSource": "custom",
       "vehicles": 3,
       "fuelPricePerL": 1.75,
       "consumptionL100": 8,
-      "tollsCents": 48000,
-      "parkingCents": 4000,
-      "groceriesPerPersonCents": 13000,
-      "restaurantsCount": 5,
-      "restaurantAvgCents": 1400,
-      "cafesCount": 15,
+      "tollsCents": 42000,
+      "parkingCents": 3000,
+      "groceriesPerPersonCents": 7000,
+      "restaurantsCount": 3,
+      "restaurantAvgCents": 1300,
+      "cafesCount": 8,
       "cafeAvgCents": 130,
-      "localTransportPerPersonCents": 2200,
-      "activitiesPerPersonCents": 3800,
-      "outingsPerPersonCents": 2500,
-      "reservePerPersonCents": 5000,
+      "localTransportPerPersonCents": 1200,
+      "activitiesPerPersonCents": 2500,
+      "outingsPerPersonCents": 1500,
+      "reservePerPersonCents": 3000,
       "include": {
         "restaurants": true,
         "cafes": true,
@@ -216,23 +216,23 @@
     "comfort": {
       "label": "Confortable",
       "participants": 13,
-      "budgetPerPersonCents": 90000,
-      "lodgingCents": 560000,
+      "budgetPerPersonCents": 60000,
+      "lodgingCents": 327600,
       "transportSource": "custom",
       "vehicles": 3,
       "fuelPricePerL": 1.85,
       "consumptionL100": 9,
-      "tollsCents": 48000,
-      "parkingCents": 8000,
-      "groceriesPerPersonCents": 13500,
-      "restaurantsCount": 4,
+      "tollsCents": 42000,
+      "parkingCents": 5000,
+      "groceriesPerPersonCents": 8000,
+      "restaurantsCount": 3,
       "restaurantAvgCents": 1500,
-      "cafesCount": 15,
+      "cafesCount": 10,
       "cafeAvgCents": 150,
-      "localTransportPerPersonCents": 2500,
-      "activitiesPerPersonCents": 4500,
-      "outingsPerPersonCents": 3000,
-      "reservePerPersonCents": 1000,
+      "localTransportPerPersonCents": 1500,
+      "activitiesPerPersonCents": 3000,
+      "outingsPerPersonCents": 2000,
+      "reservePerPersonCents": 3000,
       "include": {
         "restaurants": true,
         "cafes": true,
@@ -246,10 +246,10 @@
   "transport": {
     "legsKmOneWay": {
       "fr": 790,
-      "es": 650,
-      "pt": 79
+      "es": 710,
+      "pt": 0
     },
-    "localKmPerVehicle": 400,
+    "localKmPerVehicle": 300,
     "fuelPrices": {
       "fr": {
         "petrol": 1.85,
@@ -276,7 +276,7 @@
         "tollsOneWayCents": {
           "fr": 6500,
           "es": 500,
-          "pt": 1000
+          "pt": 0
         },
         "manualLiters": {
           "fr": 0,
@@ -294,7 +294,7 @@
         "tollsOneWayCents": {
           "fr": 6500,
           "es": 500,
-          "pt": 1000
+          "pt": 0
         },
         "manualLiters": {
           "fr": 0,
@@ -312,7 +312,7 @@
         "tollsOneWayCents": {
           "fr": 6500,
           "es": 500,
-          "pt": 1000
+          "pt": 0
         },
         "manualLiters": {
           "fr": 0,
@@ -355,22 +355,22 @@
           "vehicles": 3,
           "consumptionL100": 6.5,
           "fuel": "diesel",
-          "defaultCents": 140000
+          "defaultCents": 70000
         },
         "minibus2": {
           "label": "2 minibus 7 places",
           "vehicles": 2,
           "consumptionL100": 8.5,
           "fuel": "diesel",
-          "defaultCents": 190000
+          "defaultCents": 95000
         }
       },
-      "rentalCents": 140000,
+      "rentalCents": 70000,
       "rentalRangeCents": [
-        120000,
-        210000
+        60000,
+        105000
       ],
-      "airportKmRoundTrip": 150,
+      "airportKmRoundTrip": 140,
       "localTollsCents": 2000,
       "parkingCents": 3000,
       "airportTransferPerPersonCents": 2000,
@@ -523,119 +523,81 @@
   ],
   "planning": [
     {
-      "title": "Départ et arrivée",
+      "title": "Route Paris → Cotobade",
       "activity": {
-        "time": "05:00",
+        "time": "04:30",
         "title": "Départ de Paris",
-        "place": "Paris → Fafe",
+        "place": "Paris → Cotobade (≈ 15 h)",
         "budgetCents": 0
       }
     },
     {
-      "title": "Installation et courses",
+      "title": "Installation et piscine",
       "activity": {
         "time": "10:00",
-        "title": "Grandes courses de la semaine",
-        "place": "Supermarché (Fafe)",
+        "title": "Grandes courses puis piscine",
+        "place": "Supermarché (Pontevedra)",
         "budgetCents": 0
       }
     },
     {
-      "title": "Découverte de Fafe",
+      "title": "Pontevedra",
       "activity": {
-        "time": "10:30",
-        "title": "Balade dans le centre de Fafe",
-        "place": "Fafe",
+        "time": "10:00",
+        "title": "Centre historique et terrasses",
+        "place": "Pontevedra",
+        "budgetCents": 500
+      }
+    },
+    {
+      "title": "Îles Cíes",
+      "activity": {
+        "time": "08:30",
+        "title": "Bateau et plage de Rodas (autorisation Xunta obligatoire)",
+        "place": "Vigo → Îles Cíes",
+        "budgetCents": 2200
+      }
+    },
+    {
+      "title": "Journée à la maison",
+      "activity": {
+        "time": "11:00",
+        "title": "Tournoi multisport, tennis et barbecue",
+        "place": "Casa Digna da Reina",
         "budgetCents": 0
       }
     },
     {
-      "title": "Braga",
+      "title": "Sanxenxo",
       "activity": {
-        "time": "09:30",
-        "title": "Bom Jesus do Monte et centre historique",
-        "place": "Braga",
-        "budgetCents": 500
+        "time": "11:00",
+        "title": "Plage de Silgar et soirée sur le port",
+        "place": "Sanxenxo",
+        "budgetCents": 1000
       }
     },
     {
-      "title": "Journée détente",
-      "activity": null
-    },
-    {
-      "title": "Guimarães",
+      "title": "Saint-Jacques-de-Compostelle",
       "activity": {
         "time": "10:00",
-        "title": "Centre historique et château",
-        "place": "Guimarães",
-        "budgetCents": 500
-      }
-    },
-    {
-      "title": "Activités libres",
-      "activity": null
-    },
-    {
-      "title": "Porto",
-      "activity": {
-        "time": "09:00",
-        "title": "Ribeira, pont Dom Luís I, Gaia",
-        "place": "Porto",
-        "budgetCents": 1500
-      }
-    },
-    {
-      "title": "Repos",
-      "activity": null
-    },
-    {
-      "title": "Plage à Esposende",
-      "activity": {
-        "time": "10:00",
-        "title": "Journée plage",
-        "place": "Esposende",
-        "budgetCents": 500
-      }
-    },
-    {
-      "title": "Plage à Póvoa de Varzim",
-      "activity": {
-        "time": "10:00",
-        "title": "Journée plage",
-        "place": "Póvoa de Varzim",
-        "budgetCents": 500
-      }
-    },
-    {
-      "title": "Journée libre",
-      "activity": null
-    },
-    {
-      "title": "Journée libre",
-      "activity": null
-    },
-    {
-      "title": "Dernière journée complète",
-      "activity": {
-        "time": "20:00",
-        "title": "Dîner de groupe",
-        "place": "Fafe",
-        "budgetCents": 1500
+        "title": "Cathédrale et vieille ville",
+        "place": "Santiago de Compostela",
+        "budgetCents": 1000
       }
     },
     {
       "title": "Retour",
       "activity": {
-        "time": "06:00",
+        "time": "09:00",
         "title": "Départ vers Paris",
-        "place": "Fafe → Paris",
+        "place": "Cotobade → Paris",
         "budgetCents": 0
       }
     }
   ],
   "menus": {
     "people": 13,
-    "budgetCents": 169000,
+    "budgetCents": 91000,
     "mealTypes": [
       {
         "id": "breakfast",
@@ -663,7 +625,7 @@
         "id": "r-breakfast",
         "name": "Petit-déjeuner maison",
         "type": "breakfast",
-        "times": 14,
+        "times": 7,
         "ingredients": [
           {
             "name": "Pain",
@@ -707,7 +669,7 @@
         "id": "r-carbonara",
         "name": "Pâtes carbonara",
         "type": "dinner",
-        "times": 2,
+        "times": 1,
         "ingredients": [
           {
             "name": "Pâtes",
@@ -745,7 +707,7 @@
         "id": "r-riz-poulet",
         "name": "Riz au poulet",
         "type": "dinner",
-        "times": 2,
+        "times": 1,
         "ingredients": [
           {
             "name": "Riz",
@@ -777,7 +739,7 @@
         "id": "r-wraps",
         "name": "Wraps",
         "type": "lunch",
-        "times": 2,
+        "times": 1,
         "ingredients": [
           {
             "name": "Tortillas",
@@ -815,7 +777,7 @@
         "id": "r-salade",
         "name": "Salade composée",
         "type": "lunch",
-        "times": 3,
+        "times": 2,
         "ingredients": [
           {
             "name": "Salade",
@@ -961,7 +923,7 @@
         "id": "r-tomate",
         "name": "Pâtes sauce tomate",
         "type": "dinner",
-        "times": 2,
+        "times": 1,
         "ingredients": [
           {
             "name": "Pâtes",
@@ -987,7 +949,7 @@
         "id": "r-sandwich",
         "name": "Sandwichs (excursion)",
         "type": "picnic",
-        "times": 5,
+        "times": 3,
         "ingredients": [
           {
             "name": "Pain",
@@ -1025,7 +987,7 @@
         "id": "r-pdt",
         "name": "Pommes de terre et légumes",
         "type": "quick",
-        "times": 2,
+        "times": 1,
         "ingredients": [
           {
             "name": "Pommes de terre",
@@ -1052,110 +1014,105 @@
   "guide": {
     "places": [
       {
-        "id": "fafe",
-        "name": "Fafe",
+        "id": "casa",
+        "name": "Casa Digna da Reina",
         "km": 0,
         "minutes": 0,
-        "type": "Ville de séjour",
+        "type": "Maison",
         "budgetPerPersonCents": 0,
         "activities": [
-          "Centre-ville et jardins",
-          "Marchés locaux",
-          "Soirées en terrasse"
+          "Piscine",
+          "Terrain multisport et tennis",
+          "Salle de jeux"
         ],
         "free": [
-          "Balades en ville",
-          "Randonnées autour de la ville"
+          "Barbecue",
+          "Randonnées autour"
         ],
         "verified": false
       },
       {
-        "id": "guimaraes",
-        "name": "Guimarães",
-        "km": 15,
-        "minutes": 20,
-        "type": "Patrimoine",
+        "id": "pontevedra",
+        "name": "Pontevedra",
+        "km": 25,
+        "minutes": 30,
+        "type": "Ville",
         "budgetPerPersonCents": 1000,
         "activities": [
-          "Centre historique (UNESCO)",
-          "Château de Guimarães",
-          "Palais des Ducs de Bragance"
+          "Centre historique piéton",
+          "Places et terrasses",
+          "Ria de Pontevedra"
         ],
         "free": [
-          "Centre historique",
-          "Extérieurs du château"
+          "Vieille ville",
+          "Promenade du Lérez"
         ],
         "verified": false
       },
       {
-        "id": "braga",
-        "name": "Braga",
-        "km": 35,
-        "minutes": 35,
-        "type": "Ville & sanctuaire",
+        "id": "sanxenxo",
+        "name": "Sanxenxo",
+        "km": 50,
+        "minutes": 50,
+        "type": "Plage et station balnéaire",
         "budgetPerPersonCents": 1500,
         "activities": [
-          "Sanctuaire du Bom Jesus do Monte",
-          "Cathédrale (Sé)",
-          "Centre piéton"
+          "Plage de Silgar",
+          "Port et front de mer",
+          "Sports nautiques"
         ],
         "free": [
-          "Escalier du Bom Jesus à pied",
-          "Jardins et centre"
+          "Plages"
         ],
         "verified": false
       },
       {
-        "id": "porto",
-        "name": "Porto",
-        "km": 75,
-        "minutes": 60,
-        "type": "Grande ville",
-        "budgetPerPersonCents": 3000,
+        "id": "cies",
+        "name": "Îles Cíes (depuis Vigo)",
+        "km": 55,
+        "minutes": 50,
+        "type": "Parc national",
+        "budgetPerPersonCents": 2200,
         "activities": [
-          "Ribeira",
-          "Pont Dom Luís I",
-          "Caves de Vila Nova de Gaia"
+          "Plage de Rodas",
+          "Phare et sentiers"
         ],
         "free": [
-          "Ribeira et quais",
-          "Jardins du Palácio de Cristal",
-          "Traversée du pont à pied"
+          "Sentiers sur l'île"
         ],
         "verified": false
       },
       {
-        "id": "esposende",
-        "name": "Esposende",
-        "km": 75,
-        "minutes": 60,
-        "type": "Plage",
+        "id": "santiago",
+        "name": "Saint-Jacques-de-Compostelle",
+        "km": 60,
+        "minutes": 50,
+        "type": "Ville historique",
         "budgetPerPersonCents": 1000,
         "activities": [
-          "Plages de l'Atlantique",
-          "Embouchure du Cávado"
+          "Cathédrale",
+          "Vieille ville",
+          "Marché de Abastos"
         ],
         "free": [
-          "Plages",
-          "Promenade en bord de mer"
+          "Vieille ville",
+          "Parc de l'Alameda"
         ],
         "verified": false
       },
       {
-        "id": "povoa",
-        "name": "Póvoa de Varzim",
-        "km": 70,
+        "id": "ogrove",
+        "name": "O Grove et A Toxa",
+        "km": 60,
         "minutes": 55,
-        "type": "Plage & ville",
-        "budgetPerPersonCents": 1000,
+        "type": "Plage et presqu'île",
+        "budgetPerPersonCents": 1500,
         "activities": [
-          "Longues plages",
-          "Front de mer",
-          "Vieille ville"
+          "Plage de A Lanzada",
+          "Île de A Toxa"
         ],
         "free": [
-          "Plages",
-          "Front de mer"
+          "Plages"
         ],
         "verified": false
       }
@@ -1164,32 +1121,32 @@
       {
         "icon": "fuel",
         "title": "Plein en Espagne",
-        "text": "Carburant souvent moins cher : simulez-le dans Transport."
+        "text": "Carburant souvent moins cher qu'en France : faites le plein après la frontière."
       },
       {
         "icon": "shopping-cart",
         "title": "Grandes surfaces",
-        "text": "Pingo Doce, Continente, Lidl : courses groupées."
+        "text": "Gadis, Froiz, Mercadona : une grosse course en arrivant."
+      },
+      {
+        "icon": "ticket",
+        "title": "Îles Cíes",
+        "text": "Autorisation de la Xunta obligatoire en été, puis billet de bateau : réservez tôt."
       },
       {
         "icon": "chef-hat",
         "title": "Cuisiner en groupe",
-        "text": "Un dîner maison revient bien moins cher qu'un restaurant."
+        "text": "Cuisine double à la maison : dîners maison et barbecue."
       },
       {
         "icon": "waves",
         "title": "Plages gratuites",
-        "text": "Esposende et Póvoa de Varzim : accès libre."
-      },
-      {
-        "icon": "milestone",
-        "title": "Péages anticipés",
-        "text": "Portugal : télépéage ou enregistrement de plaque avant le passage."
+        "text": "Silgar, A Lanzada, Rodas : accès libre."
       },
       {
         "icon": "users",
         "title": "Frais mutualisés",
-        "text": "Covoiturage local et partage des dépenses dans Dépenses."
+        "text": "Partagez carburant et péages dans Dépenses."
       }
     ]
   }

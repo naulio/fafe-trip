@@ -167,7 +167,7 @@ test('simulateBudget : scénario équilibré cohérent', () => {
   const sc = defaults.budgetScenarios.balanced;
   const r = simulateBudget(sc, { distanceKm: 3038 });
   assert.equal(r.participants, 13);
-  assert.equal(r.budget, 1170000);
+  assert.equal(r.budget, 780000);
   assert.equal(r.lines.find((l) => l.id === 'lodging').cents, sc.lodgingCents);
   const fuel = mulRate((3 * 3038 * 8) / 100, 1.75);
   assert.equal(r.lines.find((l) => l.id === 'fuel').cents, fuel);
@@ -208,13 +208,13 @@ test('simulateBudget : source comparateur voitures inclut parkings et frais', ()
 
 // ---------- transport ----------
 test('transport : distance totale 3 038 km', () => {
-  assert.equal(roundTripKm(defaults.transport), 3038);
+  assert.equal(roundTripKm(defaults.transport), 3000);
 });
 
 test('transport : coûts voiture dans la fourchette initiale', () => {
   const car = computeCar(defaults.transport, members13);
-  assert.equal(car.tollsCents, 48000);
-  assert.ok(car.fuelCents >= 121200 && car.fuelCents <= 156000, `carburant ${car.fuelCents}`);
+  assert.equal(car.tollsCents, 42000);
+  assert.ok(car.fuelCents > 100000 && car.fuelCents < 160000, `carburant ${car.fuelCents}`);
   assert.equal(car.totalCents, car.fuelCents + car.tollsCents + car.sharedCents);
   assert.equal(sum([...car.perMember.values()]), car.totalCents);
   assert.equal(car.unassigned.length, 0);
